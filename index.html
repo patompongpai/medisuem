@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Medisüem (เมดดิซึม) คลังบทเรียนสรุปแนวทางเวชปฏิบัติอายุรศาสตร์ของไทย พร้อมแฟลชการ์ด แบบทดสอบ และเครื่องมือข้างเตียง"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Medisüem (เมดดิซึม) คลังบทเรียนสรุปแนวทางเวชปฏิบัติอายุรศาสตร์ของไทย พร้อมแฟลชการ์ด แบบทดสอบ และเครื่องมือข้างเตียง"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icons/icon.svg"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Medisüem"><meta name="theme-color" content="#F1F3F7"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
 <title>Medisüem</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@600;700;800&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -74,6 +74,14 @@ h1{font-family:var(--f-display);font-size:clamp(32px,6vw,48px);line-height:1.15;
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
+.app{display:grid;gap:6px;margin-top:4px}
+.app-row{display:flex;flex-wrap:wrap;gap:8px}
+.app button{min-height:42px;padding:0 16px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.app #mdsInstall{background:var(--accent);color:var(--bg)}
+.app button:disabled{opacity:.6;cursor:default}
+.app p{margin:0;font-size:13.5px;color:var(--muted)}
+.app #mdsHow{color:var(--ink);background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:14.5px}
+
 .group{margin-top:36px;display:grid;gap:12px}
 .group-h{display:flex;align-items:baseline;gap:10px}
 .group-h h2{font-size:15px;font-weight:700;letter-spacing:.02em}
@@ -118,6 +126,11 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
         <input id="q" type="search" placeholder="ค้นหา เช่น sepsis, ยาพ่น, LDL, Na" autocomplete="off">
       </label>
       <div class="chips" role="group" aria-label="กรองตามระบบ" id="chips"></div>
+    </div>
+    <div class="app" id="mdsApp" hidden>
+      <div class="app-row"><button type="button" id="mdsInstall" hidden>ติดตั้งเป็นแอพ</button><button type="button" id="mdsSave" hidden>เก็บทุกบทไว้อ่านออฟไลน์</button></div>
+      <p id="mdsHow" role="status" hidden></p>
+      <p id="mdsMsg" aria-live="polite"></p>
     </div>
   </header>
 
@@ -460,4 +473,5 @@ render();
 </script>
 <script>(function(){var K='medisuem-theme',r=document.documentElement;function eff(){var t=r.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}var s=null;try{s=localStorage.getItem(K)}catch(e){}if(s==='light'||s==='dark')r.setAttribute('data-theme',s);var b=document.getElementById('mdsTheme');if(!b)return;var SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>';function lab(){var d=eff()==='dark';b.innerHTML=d?SUN:MOON;b.setAttribute('aria-label',d?'เปลี่ยนเป็นธีมสว่าง':'เปลี่ยนเป็นธีมมืด');b.title=d?'ธีมสว่าง':'ธีมมืด'}b.addEventListener('click',function(){var n=eff()==='dark'?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem(K,n)}catch(e){}lab()});try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',lab)}catch(e){}lab()})();</script>
 
+<script src="pwa.js" defer></script>
 </body></html>

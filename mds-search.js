@@ -8,6 +8,13 @@
   if (window.__mdsSearch) return;
   window.__mdsSearch = true;
 
+  /* โหลดส่วนแอพ (PWA) ให้ทุกบทเรียน ดู pwa.js */
+  if (document.currentScript) {
+    var pwa = document.createElement("script");
+    pwa.src = new URL("pwa.js", document.currentScript.src).href;
+    document.head.appendChild(pwa);
+  }
+
   var D = document;
   var NATIVE = D.getElementById("sOpen") || D.getElementById("searchBtn");
   var ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
